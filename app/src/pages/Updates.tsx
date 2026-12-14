@@ -11,7 +11,7 @@ import { Dropdown } from '../features/timeline/Dropdown'
 import { UpdateDialog } from '../features/updates/UpdateDialog'
 import { useAuth } from '../hooks/useAuth'
 import { useTimelineData } from '../hooks/useTimelineData'
-import { useAllUpdates } from '../hooks/useLatestUpdate'
+import { useAllUpdates, type UpdateItem } from '../hooks/useLatestUpdate'
 import { isConnected } from '../lib/supabase'
 import { longDate, plainDate } from '../lib/timeline/dates'
 import { PageFrame } from '../shell/PageFrame'
@@ -43,6 +43,7 @@ export function Updates() {
   const [kind, setKind] = useState<Kind | 'all'>('all')
   const { isAdmin } = useAuth()
   const [adding, setAdding] = useState(false)
+  const [editing, setEditing] = useState<UpdateItem | null>(null)
   const crumbs = [{ text: 'Updates' }]
 
   const feed = useMemo<FeedItem[]>(() => {
@@ -78,6 +79,7 @@ export function Updates() {
   return (
     <PageFrame crumbs={crumbs} actions={isAdmin ? <Button variant="outlined" size="small" icon="plus" text="Update" onClick={() => setAdding(true)} /> : undefined}>
       <UpdateDialog isOpen={adding} onClose={() => setAdding(false)} onCreated={(id) => { setKind('all'); setQ(''); setFrom(''); setTo(''); setParams({ u: `update:${id}` }, { replace: true }) }} />
+      {editing && <UpdateDialog key={editing.id} isOpen onClose={() => setEditing(null)} update={editing} />}
       <div className="upd">
         <aside className="upd-side" aria-label="Update log">
           <div className="upd-filters">
@@ -110,6 +112,7 @@ export function Updates() {
             <>
               <div className="upd-kind">{KINDS[selected.kind].icon}{KINDS[selected.kind].one} · {longDate(selected.date)}</div>
               <h2>{selected.title}</h2>
+              {isAdmin && selected.kind === 'update' && <p><Button variant="outlined" size="small" icon="edit" text="Edit update" onClick={() => setEditing(notes.find((n) => `update:${n.id}` === selected.key) ?? null)} /></p>}
               {selected.body && <p className="upd-body">{selected.body}</p>}
               {selected.context && <p className="muted">{selected.kind === 'milestone' ? 'Workstream' : 'Milestone'}: {selected.milestoneId && selected.kind !== 'milestone' ? <Link to={`/milestone/${selected.milestoneId}`}>{selected.context}</Link> : selected.context}</p>}
               {selected.kind === 'milestone' && selected.milestoneId && <p><Link to={`/milestone/${selected.milestoneId}`}>Open the milestone</Link></p>}
