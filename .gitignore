@@ -1,0 +1,2 @@
+# Private data that must never be published: the Suffolk staff email list (regenerate with scripts/build-org-emails.mjs).
+supabase/05_org_emails.sql

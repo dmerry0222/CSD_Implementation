@@ -1,0 +1,153 @@
+/* ==========================================================================
+   TOKEN LAYER (semantic aliases)
+   Editable values are written to :root by src/tokens/tokens.ts, directly into Blueprint 6's
+   own variables (--bp-palette-*, --bp-surface-*, --bp-typography-*) plus a few --tk-* extras.
+   This file gives the app short semantic names (--tk-*) that point at Blueprint's variables,
+   so pages and charts never touch a raw value. Raw colors / pixel values live here and in
+   tokens.ts only. Dark mode: Blueprint flips its own variables under .bp6-dark.
+   ========================================================================== */
+
+:root {
+  /* layout dimensions (not part of Blueprint's token set) */
+  --tk-navbar-h: 50px;
+  --tk-sidebar-w: 264px;
+  --tk-sidebar-w-collapsed: 52px;
+  --tk-content-max: calc(1400px / var(--tk-ui-scale, 1));
+  --tk-chart-h-spark: 40px;
+  --tk-chart-h: 280px;
+  --tk-chart-h-lg: 340px;
+  --tk-chart-stroke: 2px;
+  --tk-drawer-w: 560px;
+  --tk-board-col-w: 200px;
+  --tk-hairline: 1px;
+  --tk-radius-pill: 999px;
+  --tk-white: #ffffff;
+  --tk-edge-line: #5f6b7c40;
+  /* Today marker on the timeline: bright orange with dark text, readable in light and dark mode. */
+  --tk-today: #F59A23;
+  --tk-on-today: #1C2127;
+  /* Height shared by the page header and the timeline title + controls, so the header bottom meets the line under the controls. */
+  --tk-top-h: calc(var(--tk-space-unit) * 26);
+  --tk-black: #000000;
+}
+
+body {
+  /* spacing steps: tokens.ts sets --tk-space-unit and the multipliers */
+  --tk-radius: var(--bp-surface-border-radius);
+  --tk-radius-lg: calc(var(--bp-surface-border-radius) * 2);
+  --tk-font-family: var(--bp-typography-family-default);
+  --tk-font-size: var(--bp-typography-size-body-medium);
+  --tk-font-size-sm: var(--bp-typography-size-body-small);
+  --tk-font-size-lg: var(--bp-typography-size-heading-small);
+  --tk-font-size-xl: var(--bp-typography-size-heading-medium);
+  --tk-font-size-2xl: var(--bp-typography-size-heading-x-large);
+  --tk-line-height: var(--bp-typography-line-height-default);
+
+  --tk-text: var(--bp-typography-color-default-rest);
+  --tk-text-muted: var(--bp-typography-color-muted);
+  --tk-text-disabled: var(--bp-typography-color-default-disabled);
+  --tk-border: var(--bp-surface-border-color-default);
+  --tk-border-strong: var(--bp-surface-border-color-strong);
+  --tk-divider: var(--bp-surface-divider-color-muted);
+  --tk-shadow-1: var(--bp-surface-shadow-1);
+  --tk-shadow-2: var(--bp-surface-shadow-2);
+  --tk-shadow-3: var(--bp-surface-shadow-3);
+  --tk-on-intent: var(--bp-intent-primary-foreground);
+
+  --tk-bg-app: var(--bp-palette-light-gray-5);
+  --tk-bg-surface: var(--bp-surface-background-color-default-rest);
+  --tk-bg-sunken: var(--bp-palette-light-gray-4);
+  --tk-bg-hover: var(--bp-surface-layer-color-default);
+  --tk-bg-active: color-mix(in srgb, var(--bp-intent-default-rest) 18%, transparent);
+  --tk-heat-empty: var(--bp-palette-light-gray-3);
+  --tk-chart-lift: 0%;
+  --tk-chart-grid: var(--bp-surface-divider-color-muted);
+
+  /* intent fills and readable intent text (Blueprint swaps text shades in dark mode itself) */
+  --tk-i-none: var(--bp-intent-default-rest);
+  --tk-i-primary: var(--bp-intent-primary-rest);
+  --tk-i-success: var(--bp-intent-success-rest);
+  --tk-i-warning: var(--bp-intent-warning-rest);
+  --tk-i-danger: var(--bp-intent-danger-rest);
+  --tk-t-primary: var(--bp-typography-color-primary-rest);
+  --tk-t-success: var(--bp-typography-color-success-rest);
+  --tk-t-warning: var(--bp-typography-color-warning-rest);
+  --tk-t-danger: var(--bp-typography-color-danger-rest);
+  --tk-tint-primary: var(--bp-surface-layer-color-primary);
+  --tk-tint-success: var(--bp-surface-layer-color-success);
+  --tk-tint-warning: var(--bp-surface-layer-color-warning);
+  --tk-tint-danger: var(--bp-surface-layer-color-danger);
+
+  /* chart series: the four intents, then four extra series (lifted slightly in dark mode) */
+  --tk-chart-1: color-mix(in srgb, var(--tk-i-primary), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-2: color-mix(in srgb, var(--tk-i-success), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-3: color-mix(in srgb, var(--tk-i-warning), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-4: color-mix(in srgb, var(--tk-i-danger), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-5: color-mix(in srgb, var(--tk-series-5), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-6: color-mix(in srgb, var(--tk-series-6), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-7: color-mix(in srgb, var(--tk-series-7), var(--tk-white) var(--tk-chart-lift));
+  --tk-chart-8: color-mix(in srgb, var(--tk-series-8), var(--tk-white) var(--tk-chart-lift));
+
+  background: var(--tk-bg-app);
+  color: var(--tk-text);
+  font-family: var(--tk-font-family);
+  font-size: var(--tk-font-size);
+  line-height: var(--tk-line-height);
+  margin: 0;
+}
+
+body.bp6-dark {
+  --tk-bg-app: var(--bp-surface-background-color-default-rest);
+  --tk-bg-surface: var(--bp-surface-background-color-default-hover);
+  --tk-bg-sunken: var(--bp-surface-background-color-default-rest);
+  --tk-heat-empty: var(--bp-palette-dark-gray-3);
+  --tk-chart-lift: 15%;
+}
+html { background: var(--bp-palette-light-gray-5); }
+
+/* chart-specific tokens */
+:root { --tk-dash: 4 4; --tk-dot-r: 4px; --tk-scatter-r: 4px; --tk-table-h: 320px; --tk-donut-center: 120px; }
+
+/* ==========================================================================
+   Gaps in Blueprint 6: these rules still hard-code the primary blue in its CSS,
+   so they ignore the --bp-* variables. Re-pointed here so token edits reach them.
+   ========================================================================== */
+body a, body a:hover, body.bp6-dark a, body.bp6-dark a:hover { color: var(--bp-typography-color-primary-rest); }
+body .bp6-datepicker-content .rdp { --rdp-accent-color: var(--bp-intent-primary-rest); }
+body .bp6-datepicker .rdp-day.rdp-day_selected { background-color: var(--bp-intent-primary-rest); }
+body .bp6-datepicker .rdp-day.rdp-day_selected:hover { background-color: var(--bp-intent-primary-hover); }
+body .bp6-datepicker .rdp-day.rdp-day_selected:active { background-color: var(--bp-intent-primary-active); }
+body .bp6-daterangepicker.bp6-datepicker .rdp-day_range_middle,
+body .bp6-daterangepicker.bp6-datepicker .rdp-day_hovered:not(.rdp-day_selected) { color: var(--bp-typography-color-primary-rest); }
+body .bp6-table-selection-region, body.bp6-dark .bp6-table-selection-region { border-color: var(--bp-intent-primary-rest); }
+body .bp6-table-focus-region, body.bp6-dark .bp6-table-focus-region { border-color: var(--bp-intent-primary-rest); }
+body .bp6-table-resize-handle, body .bp6-table-resize-guides .bp6-table-horizontal-guide, body .bp6-table-resize-guides .bp6-table-vertical-guide { background-color: var(--bp-intent-primary-rest); }
+
+/* ==========================================================================
+   Workstream identity colors (from workstream-color-palette.md, "Modern Collegiate").
+   Each color has a primary, plus a background and foreground for each theme.
+   A workstream picks one by key (workstreams.color). Identity never changes with status.
+   Use these only through src/theme/workstreamColors.ts.
+   ========================================================================== */
+body {
+  --tk-wsc-cobalt-primary: #2865CC; --tk-wsc-cobalt-bg: #F3F7FC; --tk-wsc-cobalt-fg: #2057B3;
+  --tk-wsc-gold-primary: #B18412; --tk-wsc-gold-bg: #FBF8F2; --tk-wsc-gold-fg: #80600B;
+  --tk-wsc-cerulean-primary: #149AC5; --tk-wsc-cerulean-bg: #F2F9FC; --tk-wsc-cerulean-fg: #096F93;
+  --tk-wsc-orange-primary: #C56525; --tk-wsc-orange-bg: #FCF7F3; --tk-wsc-orange-fg: #A94F17;
+  --tk-wsc-turquoise-primary: #008F9E; --tk-wsc-turquoise-bg: #F1F9FA; --tk-wsc-turquoise-fg: #007580;
+  --tk-wsc-amethyst-primary: #843DB5; --tk-wsc-amethyst-bg: #F8F4FB; --tk-wsc-amethyst-fg: #7832A9;
+  --tk-wsc-peacock-primary: #006B68; --tk-wsc-peacock-bg: #F1F7F6; --tk-wsc-peacock-fg: #005E5B;
+  --tk-wsc-raspberry-primary: #B83265; --tk-wsc-raspberry-bg: #FBF4F7; --tk-wsc-raspberry-fg: #A12959;
+  --tk-wsc-indigo-primary: #39306D; --tk-wsc-indigo-bg: #F4F4F7; --tk-wsc-indigo-fg: #39306D;
+}
+body.bp6-dark {
+  --tk-wsc-cobalt-bg: #192233; --tk-wsc-cobalt-fg: #79A9FF;
+  --tk-wsc-gold-bg: #29261D; --tk-wsc-gold-fg: #E4BC54;
+  --tk-wsc-cerulean-bg: #172832; --tk-wsc-cerulean-fg: #62C9EC;
+  --tk-wsc-orange-bg: #2C221F; --tk-wsc-orange-fg: #F3A06A;
+  --tk-wsc-turquoise-bg: #16282D; --tk-wsc-turquoise-fg: #48D3E4;
+  --tk-wsc-amethyst-bg: #241D30; --tk-wsc-amethyst-fg: #C29AF3;
+  --tk-wsc-peacock-bg: #142521; --tk-wsc-peacock-fg: #64BDB1;
+  --tk-wsc-raspberry-bg: #2A1C27; --tk-wsc-raspberry-fg: #F18CB0;
+  --tk-wsc-indigo-bg: #1B1C27; --tk-wsc-indigo-fg: #B4A5F4;
+}
