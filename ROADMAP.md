@@ -17,7 +17,7 @@ Ordered roughly by value. Nothing here is built unless marked done in `HANDOFF.m
 ## Timeline
 
 * List-view toggle: the same milestones collapsed to a plain chronological list (Dave asked for this as "stage 2").
-* Manage timeline **events** (neutral dots) from the UI; today they exist only as data.
+* Timeline **events** can be added, edited and deleted from the UI (admin). Not built: dragging an event to a new date, descriptions or links on events, labels that avoid an expanded milestone cluster.
 * Show who/what a cluster contains more richly; keyboard navigation for clusters; touch drag for admins.
 * Optional cues (visual only, never automatic status changes): flag a milestone whose date has passed and is not Complete; warn when a milestone depends on something Blocked or Delayed.
 

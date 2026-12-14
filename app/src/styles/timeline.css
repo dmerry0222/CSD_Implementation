@@ -34,6 +34,12 @@
 .tl-today span { position: absolute; left: -44px; width: 44px; top: -9px; text-align: center; padding: 1px 0; border-radius: var(--tk-radius-pill); background: var(--tk-today); color: var(--tk-on-today); font-size: calc(var(--tk-font-size-sm) * 0.8); font-weight: 700; }
 .tl.is-focus .tl-today { opacity: 0.3; }
 .tl-event { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--tk-text-muted); box-shadow: 0 0 0 2px var(--tk-bg-app); z-index: 2; cursor: default; }
+/* A key date is written straight onto the timeline: no card, starting at the card column's left edge (a step left of the cards' text). Visitors cannot interact with it. */
+.tl-event-label { position: absolute; right: var(--tk-space-2); z-index: 1; display: flex; align-items: center; gap: var(--tk-space-2); min-width: 0; font-size: var(--tk-font-size-sm); font-weight: 600; color: var(--tk-text-muted); white-space: nowrap; pointer-events: none; user-select: none; }
+.tl-event-date { flex: none; font-weight: 400; }
+.tl-event.is-edit, .tl-event-label.is-edit { pointer-events: auto; cursor: pointer; }
+.tl-event-label.is-edit { width: fit-content; max-width: calc(100% - var(--tk-space-2)); border-radius: var(--tk-radius); }
+.tl-event-label.is-edit:hover { color: var(--tk-text); }
 
 .tl-diamond { position: absolute; z-index: 4; width: 16px; height: 16px; padding: 0; border: 0; background: none; display: block; }
 .tl-diamond span { display: block; width: 12px; height: 12px; margin: 2px; background: var(--dia); border: 1px solid color-mix(in srgb, var(--dia), black 30%); transform: rotate(45deg); }

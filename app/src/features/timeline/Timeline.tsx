@@ -1,4 +1,4 @@
-import { NonIdealState, SegmentedControl, Spinner, Tooltip } from '@blueprintjs/core'
+import { Button, NonIdealState, SegmentedControl, Spinner, Tooltip } from '@blueprintjs/core'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ChevronUp } from '../../components/icons'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
@@ -9,12 +9,13 @@ import { useTimelineData, type TimelineData } from '../../hooks/useTimelineData'
 import { isConnected, supabase } from '../../lib/supabase'
 import { buildTerms, dateAtIndex, isWeekend, longDate, shortDate, todayIso, wdIndex } from '../../lib/timeline/dates'
 import {
-  CARD_H, CARD_X, LINE_X, PX_PER_DAY, RAIL_W, TOP_PAD, BOTTOM_PAD, ZOOM_LABELS,
-  clamp, clusterItems, dragWindow, type Zoom,
+  CARD_H, CARD_X, EVENT_H, LINE_X, PX_PER_DAY, RAIL_W, TOP_PAD, BOTTOM_PAD, ZOOM_LABELS,
+  clamp, clusterItems, dragWindow, placeEvents, type Zoom,
 } from '../../lib/timeline/layout'
 import { showToast } from '../../shell/toaster'
-import type { Milestone } from '../../types/db'
+import type { Milestone, TimelineEvent } from '../../types/db'
 import { Dropdown } from './Dropdown'
+import { EventDialog } from './EventDialog'
 import { FocusPanel } from './FocusPanel'
 import { WorkstreamIcon } from '../../components/WorkstreamIcon'
 import { Chevron, CloseButton, Diamond, onActivate } from './Pieces'
@@ -59,6 +60,8 @@ function TimelineView({ data }: { data: TimelineData }) {
   const setWsFilter = (id: string | null) => patch({ ws: id })
   const setFocusId = (id: string | null) => patch({ m: id })
   const [openCluster, setOpenCluster] = useState<string | null>(null)
+  // Admin: the event dialog. `{}` adds a new event; `{ ev }` edits that one.
+  const [eventEdit, setEventEdit] = useState<{ ev?: TimelineEvent } | null>(null)
   const justDragged = useRef(false)
   const [drag, setDrag] = useState<DragState | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -102,6 +105,8 @@ function TimelineView({ data }: { data: TimelineData }) {
   }, [data.milestones, wsFilter])
 
   const groups = useMemo(() => clusterItems(visible.map((m) => ({ id: m.id, y: yOf(m.on_date) }))), [visible, yOf])
+  // Event labels are written on the line beside their dots, sliding down past any milestone card or earlier label they would cover.
+  const eventY = useMemo(() => placeEvents(data.events.map((e) => ({ id: e.id, y: yOf(e.on_date) })), groups.map((g) => g.y)), [data.events, groups, yOf])
 
   // ---------------------------------------------------------------- scrolling
   const scrollToY = useCallback((y: number, offset = 110, smooth = true) => {
@@ -258,6 +263,7 @@ function TimelineView({ data }: { data: TimelineData }) {
         <div className="tl-controls">
           <Dropdown label="Jump to…" icon="arrow-down" items={jumpItems} />
           <Dropdown label={wsFilter ? maps.wsById.get(wsFilter)?.name ?? 'Workstream' : 'All workstreams'} icon="filter" items={wsItems} />
+          {auth.isAdmin && <Button variant="outlined" icon="plus" text="Event" onClick={() => setEventEdit({})} />}
           <SegmentedControl small value={zoom} onValueChange={(v) => changeZoom(v as Zoom)} options={(Object.keys(ZOOM_LABELS) as Zoom[]).map((z) => ({ value: z, label: ZOOM_LABELS[z] }))} />
         </div>
       </div>
@@ -269,11 +275,19 @@ function TimelineView({ data }: { data: TimelineData }) {
             <div className="tl-line" style={{ left: LINE_X }} />
             <div className="tl-today" style={{ top: todayY }}><span>Today</span></div>
 
-            {!focused && data.events.map((ev) => (
-              <Tooltip key={ev.id} content={`${ev.name} · ${shortDate(ev.on_date)}`} placement="left" compact>
-                <span className="tl-event" style={{ left: LINE_X - 4, top: yOf(ev.on_date) - 4 }} onClick={() => ev.url && window.open(ev.url, '_blank', 'noopener')} />
-              </Tooltip>
-            ))}
+            {!focused && data.events.map((ev) => {
+              const dotY = yOf(ev.on_date)
+              const edit = auth.isAdmin ? () => setEventEdit({ ev }) : undefined
+              return (
+                <div key={ev.id}>
+                  <span className={`tl-event ${edit ? 'is-edit' : ''}`} style={{ left: LINE_X - 4, top: dotY - 4 }} onClick={edit} />
+                  <div className={`tl-event-label ${edit ? 'is-edit' : ''}`} style={{ left: CARD_X, top: (eventY.get(ev.id) ?? dotY) - EVENT_H / 2, height: EVENT_H }}
+                    {...(edit ? { role: 'button', tabIndex: 0, title: 'Click to edit this event', onClick: edit, onKeyDown: onActivate(edit) } : {})}>
+                    <span className="truncate">{ev.name}</span><span className="tl-event-date">{shortDate(ev.on_date)}</span>
+                  </div>
+                </div>
+              )
+            })}
 
             {!focused && groups.map((g) => {
               if (g.ids.length === 1) {
@@ -349,6 +363,7 @@ function TimelineView({ data }: { data: TimelineData }) {
           <button type="button" className="tl-fab" aria-label="Back to today" onClick={() => scrollToY(todayY, 160)}><ChevronUp size={16} /> Today</button>
         </Tooltip>
       )}
+      {eventEdit && <EventDialog isOpen onClose={() => setEventEdit(null)} event={eventEdit.ev} />}
     </div>
   )
 }

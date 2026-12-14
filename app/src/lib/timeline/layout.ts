@@ -17,6 +17,7 @@ export const CARD_H = 36 // height of a one-line card
 export const CARD_GAP = 8
 export const MIN_GAP = CARD_H + CARD_GAP // diamonds closer than this share a cluster
 export const DIAMOND = 14
+export const EVENT_H = 20 // height of an event's label line
 export const TERM_H = 28
 export const MONTH_H = 24
 export const TOP_PAD = 340 // empty space above the first term (room for a "Depends on" card)
@@ -54,3 +55,20 @@ export function dragWindow(dependsOnIdx: number[], requiredForIdx: number[]): { 
 }
 
 export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
+
+/**
+ * Where to write each event's label. A label sits level with its dot (`y`), but if that would overlap a milestone card (`cards` are the
+ * cards' center ys) or an earlier label, it slides down just past it. Always downward, so dates still read top to bottom. Returns id -> label center y.
+ */
+export function placeEvents(events: Placed[], cards: number[], cardH = CARD_H, labelH = EVENT_H): Map<string, number> {
+  const taken: [number, number][] = cards.map((y) => [y - cardH / 2, y + cardH / 2])
+  const out = new Map<string, number>()
+  for (const ev of [...events].sort((a, b) => a.y - b.y)) {
+    let y = ev.y
+    taken.sort((a, b) => a[0] - b[0])
+    for (const [top, bottom] of taken) if (y - labelH / 2 < bottom && y + labelH / 2 > top) y = bottom + labelH / 2
+    out.set(ev.id, y)
+    taken.push([y - labelH / 2, y + labelH / 2])
+  }
+  return out
+}
