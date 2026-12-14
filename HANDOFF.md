@@ -98,6 +98,10 @@ Rules the database enforces (don't duplicate them loosely in the UI; the UI mirr
 * Workstream icon + color identify a workstream (accent colors on cards were removed; the icon carries the color). The nine identity colors: Cobalt #2865CC, Antique Gold #B18412, Cerulean #149AC5, Burnt Orange #C56525, Turquoise #008F9E, Royal Amethyst #843DB5, Deep Peacock #006B68, Deep Raspberry #B83265, Midnight Indigo #39306D. Status colors are separate and must never reuse these.
 * Global search covers pages, workstreams, milestones, tasks, decisions/questions, and partners. Notes are deliberately not searched. People are not searched yet (no page for them).
 
+## Deploy (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds `app/` (`npm ci`, `npm run build` = type-check + bundle) and publishes `app/dist` to GitHub Pages on every push to `main` (or by hand from the Actions tab). One-time setup in the GitHub repo: (1) Settings > Secrets and variables > Actions > **New repository secret**, twice: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (same values as `app/.env`; both are public by design; never the service-role key); (2) Settings > Pages > Build and deployment > Source: **GitHub Actions**. The site then lives at `https://dmerry0222.github.io/CSD_Implementation/` (hash routing and `base: './'` make the subfolder work). Without the secrets the deployed site says "Not connected". The staff email list (`supabase/05_org_emails.sql`) is gitignored on purpose; regenerate it with `scripts/build-org-emails.mjs`.
+
 ## Gotchas (each one bit us)
 
 * **`lucide-react` hangs the dev server** (pre-bundles ~1,700 icons). Use `lucide-static` raw SVGs; add an import + map entry in `WorkstreamIcon.tsx`. Inline SVG for a few UI icons is in `components/icons.tsx`.
