@@ -12,7 +12,6 @@
 .tl-dd { max-width: calc(var(--tk-space-unit) * 46); }
 .tl-dd .bp6-button-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @container (max-width: 560px) { .tl-dd .bp6-button-text { display: none; } .tl-dd { max-width: none; } }
-.tl-wsdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .tl-scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; border-top: var(--tk-hairline) solid var(--tk-divider); }
 .tl-body { position: relative; }
 

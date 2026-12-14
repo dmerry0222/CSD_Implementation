@@ -237,7 +237,7 @@ function TimelineView({ data }: { data: TimelineData }) {
     { key: 'all', text: 'All workstreams', active: !wsFilter, onSelect: () => setWsFilter(null) },
     ...data.workstreams.sort((a, b) => a.sort_order - b.sort_order).map((w) => ({
       key: w.id, text: w.name, active: wsFilter === w.id, onSelect: () => setWsFilter(w.id),
-      icon: <span className="tl-wsdot" style={{ background: w.hex_code }} /> as unknown as undefined,
+      icon: <WorkstreamIcon name={w.lucide_icon} hex={w.hex_code} />,
     })),
   ]
 
