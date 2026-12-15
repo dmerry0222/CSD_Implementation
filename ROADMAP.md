@@ -11,7 +11,7 @@ Ordered roughly by value. Nothing here is built unless marked done in `HANDOFF.m
 
 * **Comments: built, needs `12_comments.sql` (and optionally `13`) run in the Supabase SQL editor.** Possible follow-ups: an unanswered-count badge for the admin, showing a comment count on milestone/workstream pages, a "Comments" link where faculty already look (emails, meeting materials). Decided: comments are public and anonymous by default, email optional and never shown, replies public, private matters go by email; no redaction feature (hide or leave up).
 * **Updates page** (`/updates`) exists as a log; admins can add an update ("+ Update"); editing and archiving existing ones is still to do.
-* **Implementation Partners page** (`/partners`, stub): stakeholders with `is_partner`, grouped internal/external; admin editing of stakeholders (type, name, title, email, description, url, memberships).
+* **Implementation Partners page** (`/partners`): built. Partners grouped inside/outside Suffolk; admins add (+ Person, + Group), edit and delete (archive) entries, and see a "Not shown on this page" list of non-partners such as leads. Needs `17_stakeholder_email_private.sql` before any email is entered. Not built: a lookup against the staff email list (skipped on purpose), a partner count or filter.
 * **Workstream administration:** archive/restore is built; reordering is built too (left/right arrows on each card on the Workstreams page, admin only, renumbering `sort_order` 1..n); move milestones between workstreams is already a dropdown on the milestone page.
 
 ## Timeline

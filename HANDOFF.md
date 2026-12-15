@@ -41,6 +41,7 @@ SQL files in `supabase/`, run by hand in the Supabase SQL editor:
 | `15_site_text.sql` | `site_text` (key, value): editable page text, currently the home intro (`intro_heading`, `intro_body`). Public read, admin write. **Not yet applied to the live database as of 2026-12-13**: until it is, admins' intro edits fail with an error toast and the page shows its built-in text | yes |
 | `13_sample_comments.sql` | three invented comments (`is_sample`); `04_clear_sample.sql` removes them | re-runnable, replaces only sample comments |
 | `16_clear_all_content.sql` | **launch reset**: deletes ALL content (sample or not): milestones and everything under them, updates, comments, stakeholders, meetings, events. Keeps statuses, the workstreams, admins, org_emails, icons, site_text. Irreversible; run once, deliberately. Prefer this to 04 (which only removes `is_sample` rows). | yes |
+| `17_stakeholder_email_private.sql` | Visitors can read every `stakeholders` column except `email` (column-level grant; admins unaffected). Run before entering emails on the Partners page. Because of it the app selects an explicit column list for stakeholders (`PEOPLE_COLS` in `useTimelineData.ts`); never `select('*')` on that table for visitors. Safe to re-run. |
 | `08_icons.sql` | `icons` table: Lucide icons an admin adds from the picker (name + SVG) | yes |
 
 On 2026-12-13 a check with the anon key showed **06 and 07 had NOT yet been applied** to the live database (visitors could read 3 private notes; `workstream_partners` returned 404). Dave was told to run them. Re-check:
@@ -126,3 +127,8 @@ There is **no automated test suite in the repo yet** (see roadmap). Past verific
 ## Working style with Dave
 
 Visual and iterative: he looks at the running site and sends batches of tweaks. For big changes he first asks for opinions and risks ("don't build, just share your thoughts"); do that, then build once he decides. He prefers the simplest approach. Report outcomes plainly, including what was not tested.
+
+
+## Implementation Partners page
+
+`pages/Partners.tsx` and `features/partners/PartnerDialog.tsx`. Public view: entries with `is_partner`, grouped Inside/Outside Suffolk (`partner_kind`), each with description, link, memberships (only other partners are named to visitors) and workstreams (partner links plus workstreams they lead). Admins get + Person / + Group, an edit pencil per card, a "Not shown on this page" section for non-partners, and a two-click Delete that archives and clears any workstream lead. Memberships are rewritten on each save (delete then insert). The admin dialog reads the email in a separate query because visitors cannot. Partner flag is off by default.

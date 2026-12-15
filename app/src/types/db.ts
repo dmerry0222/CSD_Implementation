@@ -9,6 +9,7 @@ export interface Base {
 
 /** lead_id is absent until supabase/07_workstream_architecture.sql has been run. */
 export interface Workstream extends Base { name: string; description: string; hex_code: string; lucide_icon: string; sort_order: number; lead_id?: string | null }
+export interface Membership { person_id: string; group_id: string }
 export interface WorkstreamPartner { workstream_id: string; stakeholder_id: string }
 export interface Status extends Base { key: string; name: string; hex_code: string; sort_order: number }
 
